@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CandidateIQ – Take Any Candidate to Market in 20 Minutes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0f1e;
+    --card: #111827;
+    --card2: #0d1424;
+    --accent-blue: #3b82f6;
+    --accent-purple: #8b5cf6;
+    --text: #f9fafb;
+    --text-muted: #9ca3af;
+    --border: #1f2937;
+    --green: #10b981;
+    --nav-h: 68px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  .grad-text {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .grad-bg { background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple)); }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+    color: #fff; font-weight: 600; font-size: 15px;
+    padding: 13px 28px; border-radius: 8px; border: none;
+    cursor: pointer; transition: opacity .2s, transform .2s;
+  }
+  .btn-primary:hover { opacity: .9; transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--text);
+    font-weight: 600; font-size: 15px;
+    padding: 12px 28px; border-radius: 8px;
+    border: 1.5px solid var(--border); cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-outline:hover { border-color: var(--accent-blue); background: rgba(59,130,246,.07); }
+  .section { padding: 100px 20px; }
+  .container { max-width: 1160px; margin: 0 auto; }
+  .section-label {
+    display: inline-block; font-size: 12px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent-blue); margin-bottom: 14px;
+  }
+  .section-title { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.15; margin-bottom: 18px; }
+  .section-sub { font-size: 1.05rem; color: var(--text-muted); max-width: 600px; line-height: 1.7; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+  @media(max-width:900px){ .grid-3,.grid-4{ grid-template-columns: repeat(2,1fr); } }
+  @media(max-width:600px){ .grid-2,.grid-3,.grid-4{ grid-template-columns: 1fr; } }
+
+  /* Fade-in animation */
+  .fade-up { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up-d1 { transition-delay: .1s; }
+  .fade-up-d2 { transition-delay: .2s; }
+  .fade-up-d3 { transition-delay: .3s; }
+  .fade-up-d4 { transition-delay: .4s; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--nav-h);
+    background: rgba(10,15,30,.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center;
+  }
+  .nav-inner {
+    max-width: 1160px; margin: 0 auto; width: 100%; padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-size: 1.2rem; font-weight: 800; letter-spacing: -.02em;
+  }
+  .nav-logo span { color: var(--accent-blue); }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a { font-size: 14px; font-weight: 500; color: var(--text-muted); transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta { display: flex; gap: 10px; }
+  @media(max-width:768px){
+    .nav-links { display: none; }
+    .nav-cta .btn-outline { display: none; }
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; padding-top: calc(var(--nav-h) + 60px);
+    padding-bottom: 80px; padding-left: 20px; padding-right: 20px;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 900px; height: 700px;
+    background: radial-gradient(ellipse at center, rgba(59,130,246,.13) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1160px; margin: 0 auto; width: 100%; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(59,130,246,.1); border: 1px solid rgba(59,130,246,.25);
+    border-radius: 100px; padding: 5px 14px;
+    font-size: 13px; font-weight: 600; color: var(--accent-blue);
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+  .hero-headline {
+    font-size: clamp(2.4rem, 5.5vw, 4rem); font-weight: 900;
+    line-height: 1.08; letter-spacing: -.03em;
+    max-width: 820px; margin-bottom: 24px;
+  }
+  .hero-sub { font-size: 1.15rem; color: var(--text-muted); max-width: 560px; margin-bottom: 36px; line-height: 1.75; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+  .hero-trust {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; color: var(--text-muted);
+  }
+  .hero-trust-dots { display: flex; gap: -4px; }
+  .trust-dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid var(--bg);
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; margin-left: -6px;
+  }
+  .trust-dot:first-child { margin-left: 0; }
+
+  /* Mock Dashboard */
+  .hero-dashboard {
+    margin-top: 64px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,.5);
+  }
+  .db-topbar {
+    background: #0d1424; border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .db-dot { width: 11px; height: 11px; border-radius: 50%; }
+  .db-topbar-title { margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+  .db-body { padding: 24px; display: grid; grid-template-columns: 220px 1fr; gap: 20px; min-height: 340px; }
+  @media(max-width:680px){ .db-body{ grid-template-columns: 1fr; } }
+  .db-sidebar { display: flex; flex-direction: column; gap: 8px; }
+  .db-nav-item {
+    padding: 9px 12px; border-radius: 8px; font-size: 13px; font-weight: 500;
+    color: var(--text-muted); display: flex; align-items: center; gap: 10px; cursor: pointer;
+  }
+  .db-nav-item.active { background: rgba(59,130,246,.12); color: var(--accent-blue); }
+  .db-nav-icon { font-size: 15px; }
+  .db-main { display: flex; flex-direction: column; gap: 14px; }
+  .db-stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+  @media(max-width:520px){ .db-stats-row{ grid-template-columns: repeat(2,1fr); } }
+  .db-stat {
+    background: #0d1424; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .db-stat-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+  .db-stat-val { font-size: 1.5rem; font-weight: 800; }
+  .db-table-header {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    padding: 8px 12px; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .db-row {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    padding: 10px 12px; font-size: 13px;
+    border-bottom: 1px solid rgba(31,41,55,.5);
+    align-items: center;
+  }
+  .db-row:last-child { border-bottom: none; }
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 100px; font-size: 11px; font-weight: 600;
+  }
+  .badge-sent { background: rgba(59,130,246,.15); color: var(--accent-blue); }
+  .badge-accepted { background: rgba(16,185,129,.15); color: var(--green); }
+  .badge-replied { background: rgba(139,92,246,.15); color: var(--accent-purple); }
+  .badge-pending { background: rgba(156,163,175,.1); color: var(--text-muted); }
+
+  /* ── PROBLEM ── */
+  #problem { background: var(--card2); }
+  .problem-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 56px; }
+  @media(max-width:900px){ .problem-grid{ grid-template-columns: repeat(2,1fr); } }
+  @media(max-width:560px){ .problem-grid{ grid-template-columns: 1fr; } }
+  .problem-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 26px; position: relative; overflow: hidden;
+  }
+  .problem-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, #ef4444, #f97316);
+  }
+  .problem-icon { font-size: 28px; margin-bottom: 14px; }
+  .problem-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .problem-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── SOLUTION ── */
+  .solution-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin-top: 56px; }
+  @media(max-width:900px){ .solution-grid{ grid-template-columns: repeat(2,1fr); } }
+  @media(max-width:560px){ .solution-grid{ grid-template-columns: 1fr; } }
+  .sol-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 26px; position: relative; overflow: hidden;
+    transition: border-color .25s, transform .25s;
+  }
+  .sol-card:hover { border-color: rgba(59,130,246,.4); transform: translateY(-3px); }
+  .sol-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  }
+  .sol-icon { font-size: 26px; margin-bottom: 14px; }
+  .sol-title { font-size: 14px; font-weight: 700; margin-bottom: 7px; }
+  .sol-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── HOW IT WORKS ── */
+  #how { background: var(--card2); }
+  .steps-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 0; margin-top: 64px; position: relative; }
+  @media(max-width:1000px){ .steps-grid{ grid-template-columns: repeat(2,1fr); gap: 24px; } }
+  @media(max-width:560px){ .steps-grid{ grid-template-columns: 1fr; } }
+  .step {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; position: relative; padding: 0 12px 32px;
+  }
+  .step-connector {
+    position: absolute; top: 28px; left: calc(50% + 28px); right: calc(-50% + 28px);
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+    opacity: .35;
+  }
+  @media(max-width:1000px){ .step-connector{ display: none; } }
+  .step:last-child .step-connector, .step:nth-child(5) .step-connector { display: none; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800; margin-bottom: 16px; flex-shrink: 0;
+    position: relative; z-index: 1;
+  }
+  .step-icon { font-size: 22px; margin-bottom: 12px; margin-top: 6px; }
+  .step-title { font-size: 13px; font-weight: 700; margin-bottom: 7px; }
+  .step-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+  /* row 2 steps */
+  .steps-row2 { margin-top: 32px; }
+
+  /* ── ROI ── */
+  .roi-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 16px; margin-top: 56px; }
+  @media(max-width:1000px){ .roi-grid{ grid-template-columns: repeat(3,1fr); } }
+  @media(max-width:560px){ .roi-grid{ grid-template-columns: repeat(2,1fr); } }
+  .roi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 28px 20px; text-align: center;
+    position: relative; overflow: hidden;
+    transition: transform .25s, border-color .25s;
+  }
+  .roi-card:hover { transform: translateY(-3px); border-color: rgba(59,130,246,.35); }
+  .roi-card::after {
+    content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 60%; height: 2px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  }
+  .roi-num {
+    font-size: 2.6rem; font-weight: 900; line-height: 1;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 8px;
+  }
+  .roi-label { font-size: 12px; color: var(--text-muted); font-weight: 500; line-height: 1.45; }
+
+  /* ── FEATURE DEEP DIVE ── */
+  #features { background: var(--card2); }
+  .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 56px; }
+  @media(max-width:900px){ .features-grid{ grid-template-columns: repeat(2,1fr); } }
+  @media(max-width:560px){ .features-grid{ grid-template-columns: 1fr; } }
+  .feat-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 30px; transition: border-color .25s, transform .25s;
+  }
+  .feat-card:hover { border-color: rgba(139,92,246,.4); transform: translateY(-3px); }
+  .feat-icon-wrap {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(59,130,246,.2), rgba(139,92,246,.2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 18px;
+  }
+  .feat-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+  .feat-desc { font-size: 13.5px; color: var(--text-muted); line-height: 1.7; }
+  .feat-bullets { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 7px; }
+  .feat-bullets li { font-size: 12.5px; color: var(--text-muted); display: flex; align-items: flex-start; gap: 8px; }
+  .feat-bullets li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── WHY DIFFERENT ── */
+  .compare-table {
+    width: 100%; border-collapse: collapse; margin-top: 56px;
+    border-radius: 14px; overflow: hidden;
+  }
+  .compare-table th {
+    padding: 16px 20px; font-size: 13px; font-weight: 700;
+    background: #0d1424; border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .compare-table th:not(:first-child) { text-align: center; }
+  .compare-table td {
+    padding: 14px 20px; font-size: 13.5px; border-bottom: 1px solid rgba(31,41,55,.5);
+    background: var(--card);
+  }
+  .compare-table td:not(:first-child) { text-align: center; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table th.highlight { color: var(--accent-blue); }
+  .compare-table td.highlight { background: rgba(59,130,246,.05); }
+  .c-yes { color: var(--green); font-size: 17px; }
+  .c-no { color: #ef4444; font-size: 17px; }
+  .c-partial { color: #f59e0b; font-size: 13px; font-weight: 600; }
+
+  /* ── CRM / TRACKING ── */
+  #crm { background: var(--card2); }
+  .crm-mock {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; margin-top: 56px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.4);
+  }
+  .crm-topbar {
+    background: #0d1424; border-bottom: 1px solid var(--border);
+    padding: 14px 22px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .crm-topbar-title { font-size: 14px; font-weight: 700; }
+  .crm-topbar-meta { font-size: 12px; color: var(--text-muted); }
+  .crm-body { padding: 20px 22px; }
+  .crm-filter-row {
+    display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap;
+  }
+  .crm-filter {
+    padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--border); color: var(--text-muted); cursor: pointer;
+  }
+  .crm-filter.active { background: rgba(59,130,246,.12); border-color: rgba(59,130,246,.4); color: var(--accent-blue); }
+  .crm-table-wrap { overflow-x: auto; }
+  .crm-table { width: 100%; border-collapse: collapse; min-width: 600px; }
+  .crm-table th {
+    padding: 10px 14px; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .07em; color: var(--text-muted);
+    border-bottom: 1px solid var(--border); text-align: left;
+  }
+  .crm-table td { padding: 12px 14px; font-size: 13px; border-bottom: 1px solid rgba(31,41,55,.5); vertical-align: middle; }
+  .crm-table tr:last-child td { border-bottom: none; }
+  .crm-table tr:hover td { background: rgba(255,255,255,.02); }
+  .avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; flex-shrink: 0;
+  }
+  .name-cell { display: flex; align-items: center; gap: 10px; }
+  .name-cell-text .name { font-weight: 600; font-size: 13px; }
+  .name-cell-text .role { font-size: 11px; color: var(--text-muted); }
+  .next-action {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600;
+    background: rgba(245,158,11,.1); color: #f59e0b;
+  }
+  .channel-icons { display: flex; gap: 6px; }
+  .ch-icon {
+    width: 22px; height: 22px; border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+  }
+  .ch-li { background: rgba(59,130,246,.15); }
+  .ch-em { background: rgba(16,185,129,.15); }
+
+  /* ── CTA ── */
+  #cta {
+    padding: 100px 20px;
+    background: linear-gradient(135deg, rgba(59,130,246,.08), rgba(139,92,246,.08));
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .cta-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+  .cta-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; line-height: 1.12; margin-bottom: 18px; }
+  .cta-sub { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 36px; line-height: 1.75; }
+  .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .cta-trust { margin-top: 28px; font-size: 13px; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; }
+  .cta-trust-item { display: flex; align-items: center; gap: 6px; }
+  .cta-trust-item::before { content: '✓'; color: var(--green); font-weight: 700; }
+
+  /* ── FAQ ── */
+  #faq { background: var(--card2); }
+  .faq-list { max-width: 760px; margin: 56px auto 0; display: flex; flex-direction: column; gap: 12px; }
+  .faq-item {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; transition: border-color .2s;
+  }
+  .faq-item.open { border-color: rgba(59,130,246,.35); }
+  .faq-q {
+    padding: 20px 24px; display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; font-weight: 600; font-size: 15px; gap: 16px;
+  }
+  .faq-chevron {
+    flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(59,130,246,.1); display: flex; align-items: center; justify-content: center;
+    font-size: 13px; transition: transform .3s;
+  }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .25s;
+    font-size: 14px; color: var(--text-muted); line-height: 1.75;
+    padding: 0 24px;
+  }
+  .faq-a.open { max-height: 240px; padding-bottom: 22px; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 48px 20px 36px; border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--text-muted);
+  }
+  .footer-inner { max-width: 1160px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; gap: 20px; flex-wrap: wrap; }
+  .footer-logo { font-size: 1rem; font-weight: 800; color: var(--text); }
+  .footer-logo span { color: var(--accent-blue); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a:hover { color: var(--text); }
+  .footer-copy { font-size: 12px; }
+</style>
+</head>
+<body>
+
+<!-- ───── NAV ───── -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Candidate<span>IQ</span></div>
+    <div class="nav-links">
+      <a href="#problem">Problem</a>
+      <a href="#solution">Solution</a>
+      <a href="#how">How It Works</a>
+      <a href="#roi">ROI</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#cta" class="btn-outline">See How It Works</a>
+      <a href="#cta" class="btn-primary">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ───── HERO ───── -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow fade-up">
+      <span class="hero-eyebrow-dot"></span>
+      Candidate Marketing Automation
+    </div>
+    <h1 class="hero-headline fade-up fade-up-d1">
+      Take Any Candidate to Market<br>
+      in <span class="grad-text">20 Minutes.</span><br>
+      Not 4 Hours.
+    </h1>
+    <p class="hero-sub fade-up fade-up-d2">
+      CandidateIQ automates the entire candidate marketing workflow — from finding live jobs and identifying hiring managers, to sending personalised LinkedIn outreach and tracking every response. All from one place.
+    </p>
+    <div class="hero-ctas fade-up fade-up-d3">
+      <a href="#cta" class="btn-primary">
+        <span>Book a Demo</span>
+        <span>→</span>
+      </a>
+      <a href="#how" class="btn-outline">See How It Works</a>
+    </div>
+    <div class="hero-trust fade-up fade-up-d4">
+      <div class="hero-trust-dots">
+        <div class="trust-dot">A</div>
+        <div class="trust-dot">J</div>
+        <div class="trust-dot">R</div>
+        <div class="trust-dot">S</div>
+        <div class="trust-dot">M</div>
+      </div>
+      <span>Trusted by agency recruiters, exec search firms, and contingent desks</span>
+    </div>
+
+    <!-- Mock Dashboard -->
+    <div class="hero-dashboard fade-up" style="transition-delay:.5s;">
+      <div class="db-topbar">
+        <div class="db-dot" style="background:#ef4444;"></div>
+        <div class="db-dot" style="background:#f59e0b;"></div>
+        <div class="db-dot" style="background:#10b981;"></div>
+        <span class="db-topbar-title">CandidateIQ — Campaign Dashboard</span>
+      </div>
+      <div class="db-body">
+        <div class="db-sidebar">
+          <div class="db-nav-item active"><span class="db-nav-icon">📊</span> Overview</div>
+          <div class="db-nav-item"><span class="db-nav-icon">👤</span> Candidates</div>
+          <div class="db-nav-item"><span class="db-nav-icon">🏢</span> Target Companies</div>
+          <div class="db-nav-item"><span class="db-nav-icon">💬</span> Outreach</div>
+          <div class="db-nav-item"><span class="db-nav-icon">📬</span> Responses</div>
+          <div class="db-nav-item"><span class="db-nav-icon">📋</span> BD Tracker</div>
+          <div class="db-nav-item"><span class="db-nav-icon">⚙️</span> Settings</div>
+        </div>
+        <div class="db-main">
+          <div class="db-stats-row">
+            <div class="db-stat">
+              <div class="db-stat-label">Campaigns Active</div>
+              <div class="db-stat-val grad-text">12</div>
+            </div>
+            <div class="db-stat">
+              <div class="db-stat-label">Connections Sent</div>
+              <div class="db-stat-val" style="color:var(--accent-blue)">247</div>
+            </div>
+            <div class="db-stat">
+              <div class="db-stat-label">Accepted</div>
+              <div class="db-stat-val" style="color:var(--green)">89</div>
+            </div>
+            <div class="db-stat">
+              <div class="db-stat-label">Replies</div>
+              <div class="db-stat-val" style="color:var(--accent-purple)">34</div>
+            </div>
+          </div>
+          <div style="background:#0d1424;border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+            <div class="db-table-header">
+              <span>Candidate / HM</span>
+              <span>Stage</span>
+              <span>Channel</span>
+              <span>Status</span>
+            </div>
+            <div class="db-row">
+              <span style="font-weight:600;font-size:13px;">James W. → Sarah Chen, VP Eng</span>
+              <span><span class="status-badge badge-accepted">● Accepted</span></span>
+              <span style="color:var(--text-muted);font-size:12px;">LinkedIn</span>
+              <span><span class="status-badge badge-replied">Replied</span></span>
+            </div>
+            <div class="db-row">
+              <span style="font-weight:600;font-size:13px;">Priya M. → Dan Frost, CTO</span>
+              <span><span class="status-badge badge-sent">● Sent</span></span>
+              <span style="color:var(--text-muted);font-size:12px;">LinkedIn</span>
+              <span><span class="status-badge badge-pending">Pending</span></span>
+            </div>
+            <div class="db-row">
+              <span style="font-weight:600;font-size:13px;">Alex R. → Kim Park, Head of Prod</span>
+              <span><span class="status-badge badge-accepted">● Accepted</span></span>
+              <span style="color:var(--text-muted);font-size:12px;">Email</span>
+              <span><span class="status-badge badge-sent">Follow-up Sent</span></span>
+            </div>
+            <div class="db-row">
+              <span style="font-weight:600;font-size:13px;">Tom B. → Rachel Liu, MD</span>
+              <span><span class="status-badge badge-sent">● Sent</span></span>
+              <span style="color:var(--text-muted);font-size:12px;">LinkedIn</span>
+              <span><span class="status-badge badge-pending">Awaiting</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── PROBLEM ───── -->
+<section id="problem" class="section">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label">The Problem</span>
+      <h2 class="section-title">The Recruiter <span class="grad-text">Admin Trap</span></h2>
+      <p class="section-sub">Every hour spent on manual admin is an hour you're not billing. The average recruiter wastes half their day on tasks a machine can do in seconds.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card fade-up fade-up-d1">
+        <div class="problem-icon">🔍</div>
+        <div class="problem-title">Manually searching job boards</div>
+        <div class="problem-desc">Trawling LinkedIn, Indeed, and company career pages one-by-one to find live openings that match your candidate. Repetitive, slow, and often incomplete.</div>
+      </div>
+      <div class="problem-card fade-up fade-up-d2">
+        <div class="problem-icon">🕵️</div>
+        <div class="problem-title">Hunting for hiring managers</div>
+        <div class="problem-desc">Trying to identify the right person at each company — guessing job titles, searching profiles, cross-referencing org charts. Time-consuming and unreliable.</div>
+      </div>
+      <div class="problem-card fade-up fade-up-d3">
+        <div class="problem-icon">✍️</div>
+        <div class="problem-title">Writing spec emails from scratch</div>
+        <div class="problem-desc">Customising a separate message for every hiring manager — changing names, roles, and context each time. Then doing it all again for the follow-up.</div>
+      </div>
+      <div class="problem-card fade-up fade-up-d1">
+        <div class="problem-icon">📋</div>
+        <div class="problem-title">Tracking outreach manually</div>
+        <div class="problem-desc">Spreadsheets, sticky notes, and half-remembered conversations. No reliable way to know who's been contacted, when, or what was said.</div>
+      </div>
+      <div class="problem-card fade-up fade-up-d2">
+        <div class="problem-icon">🔔</div>
+        <div class="problem-title">Forgetting follow-ups</div>
+        <div class="problem-desc">The follow-up is where placements happen — but when you're managing 20 candidates it's almost impossible to stay on top of every thread without something slipping.</div>
+      </div>
+      <div class="problem-card fade-up fade-up-d3">
+        <div class="problem-icon">📉</div>
+        <div class="problem-title">Zero visibility across campaigns</div>
+        <div class="problem-desc">No single view of where each candidate is in their marketing journey. Leads go cold, replies get missed, and opportunities are lost in inbox chaos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── SOLUTION ───── -->
+<section id="solution" class="section" style="background:var(--bg);">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;margin-bottom:0;">
+      <span class="section-label">The Solution</span>
+      <h2 class="section-title">One Platform. <span class="grad-text">End-to-End Candidate Marketing.</span></h2>
+      <p class="section-sub" style="margin:0 auto;">Stop stitching together LinkedIn, email, and spreadsheets. CandidateIQ handles the entire workflow — so you stay focused on conversations, not admin.</p>
+    </div>
+    <div class="solution-grid" style="margin-top:56px;">
+      <div class="sol-card fade-up fade-up-d1">
+        <div class="sol-icon">🤖</div>
+        <div class="sol-title">AI Job Discovery</div>
+        <div class="sol-desc">Automatically surfaces live job openings that match your candidate's profile across multiple sources in real time.</div>
+      </div>
+      <div class="sol-card fade-up fade-up-d2">
+        <div class="sol-icon">🏢</div>
+        <div class="sol-title">Competitor Targeting</div>
+        <div class="sol-desc">Identifies competitor companies hiring in similar spaces — expanding your target list beyond the obvious.</div>
+      </div>
+      <div class="sol-card fade-up fade-up-d3">
+        <div class="sol-icon">👥</div>
+        <div class="sol-title">HM Identification</div>
+        <div class="sol-desc">Finds and surfaces the right hiring managers at each target company — with recruiter-in-the-loop approval.</div>
+      </div>
+      <div class="sol-card fade-up fade-up-d4">
+        <div class="sol-icon">✨</div>
+        <div class="sol-title">Personalised Outreach</div>
+        <div class="sol-desc">Generates tailored connection notes and follow-up messages for each hiring manager — specific, relevant, not templated.</div>
+      </div>
+      <div class="sol-card fade-up fade-up-d1">
+        <div class="sol-icon">🔗</div>
+        <div class="sol-title">LinkedIn Workflow</div>
+        <div class="sol-desc">Sends and tracks LinkedIn connection requests. Triggers follow-up messages automatically after acceptance.</div>
+      </div>
+      <div class="sol-card fade-up fade-up-d2">
+        <div class="sol-icon">📧</div>
+        <div class="sol-title">Email Enrichment</div>
+        <div class="sol-desc">Enriches email addresses where available, enabling multi-channel outreach from a single campaign.</div>
+      </div>
+      <div class="sol-card fade-up fade-up-d3">
+        <div class="sol-icon">📊</div>
+        <div class="sol-title">Response Tracking</div>
+        <div class="sol-desc">Captures replies from both LinkedIn and email in one view — no switching between platforms to see what's landed.</div>
+      </div>
+      <div class="sol-card fade-up fade-up-d4">
+        <div class="sol-icon">📁</div>
+        <div class="sol-title">CRM / BD Tracker</div>
+        <div class="sol-desc">Every campaign, contact, and conversation logged automatically — giving you a live BD pipeline without manual data entry.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── HOW IT WORKS ───── -->
+<section id="how" class="section">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;">
+      <span class="section-label">How It Works</span>
+      <h2 class="section-title">From <span class="grad-text">Candidate to Campaign</span> in 10 Steps</h2>
+      <p class="section-sub" style="margin:0 auto;">A guided workflow that does the heavy lifting — with you in control of every key decision.</p>
+    </div>
+
+    <!-- Steps Row 1 -->
+    <div class="steps-grid" style="margin-top:64px;">
+      <div class="step fade-up fade-up-d1">
+        <div class="step-connector"></div>
+        <div class="step-num">1</div>
+        <div class="step-icon">🔗</div>
+        <div class="step-title">Input Candidate</div>
+        <div class="step-desc">Paste a LinkedIn URL or upload a CV. That's your starting point.</div>
+      </div>
+      <div class="step fade-up fade-up-d2">
+        <div class="step-connector"></div>
+        <div class="step-num">2</div>
+        <div class="step-icon">🧠</div>
+        <div class="step-title">AI Extraction</div>
+        <div class="step-desc">AI reads the profile and structures experience, skills, seniority, and sector automatically.</div>
+      </div>
+      <div class="step fade-up fade-up-d3">
+        <div class="step-connector"></div>
+        <div class="step-num">3</div>
+        <div class="step-icon">🔎</div>
+        <div class="step-title">Job Discovery</div>
+        <div class="step-desc">System searches live job openings that match the candidate's background right now.</div>
+      </div>
+      <div class="step fade-up fade-up-d4">
+        <div class="step-connector"></div>
+        <div class="step-num">4</div>
+        <div class="step-icon">🏢</div>
+        <div class="step-title">Competitor Mapping</div>
+        <div class="step-desc">Identifies competitor companies hiring in similar roles — expanding your target universe.</div>
+      </div>
+      <div class="step fade-up" style="transition-delay:.5s">
+        <div class="step-num">5</div>
+        <div class="step-icon">✅</div>
+        <div class="step-title">HM Selection</div>
+        <div class="step-desc">You review and select target hiring managers in a clean, guided workflow. You stay in control.</div>
+      </div>
+    </div>
+
+    <!-- Steps Row 2 -->
+    <div class="steps-grid steps-row2">
+      <div class="step fade-up fade-up-d1">
+        <div class="step-connector"></div>
+        <div class="step-num">6</div>
+        <div class="step-icon">✍️</div>
+        <div class="step-title">Outreach Written</div>
+        <div class="step-desc">AI writes a personalised connection note and follow-up for each target. You approve before sending.</div>
+      </div>
+      <div class="step fade-up fade-up-d2">
+        <div class="step-connector"></div>
+        <div class="step-num">7</div>
+        <div class="step-icon">🔗</div>
+        <div class="step-title">Connections Sent</div>
+        <div class="step-desc">LinkedIn connection requests are sent and tracked — every status logged automatically.</div>
+      </div>
+      <div class="step fade-up fade-up-d3">
+        <div class="step-connector"></div>
+        <div class="step-num">8</div>
+        <div class="step-icon">💬</div>
+        <div class="step-title">Follow-ups Triggered</div>
+        <div class="step-desc">Once a connection is accepted, a follow-up message goes out automatically. No manual chasing.</div>
+      </div>
+      <div class="step fade-up fade-up-d4">
+        <div class="step-connector"></div>
+        <div class="step-num">9</div>
+        <div class="step-icon">📬</div>
+        <div class="step-title">Responses Tracked</div>
+        <div class="step-desc">Replies from LinkedIn and email surface in one unified view — nothing gets missed.</div>
+      </div>
+      <div class="step fade-up" style="transition-delay:.5s">
+        <div class="step-num">10</div>
+        <div class="step-icon">📊</div>
+        <div class="step-title">Dashboard Control</div>
+        <div class="step-desc">Manage every campaign, candidate, and conversation from a single recruiter dashboard.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── ROI ───── -->
+<section id="roi" class="section" style="background:var(--card2);">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;">
+      <span class="section-label">The ROI</span>
+      <h2 class="section-title">The Numbers That Matter <span class="grad-text">to Your Desk</span></h2>
+      <p class="section-sub" style="margin:0 auto;">Less admin. More pipeline. Faster placements.</p>
+    </div>
+    <div class="roi-grid">
+      <div class="roi-card fade-up fade-up-d1">
+        <div class="roi-num" data-target="20" data-suffix=" min">20 min</div>
+        <div class="roi-label">Average time to launch a full candidate campaign</div>
+      </div>
+      <div class="roi-card fade-up fade-up-d2">
+        <div class="roi-num" data-target="4" data-suffix=" hrs">4 hrs</div>
+        <div class="roi-label">Typical manual time replaced per campaign</div>
+      </div>
+      <div class="roi-card fade-up fade-up-d3">
+        <div class="roi-num" data-target="3" data-suffix="x">3x</div>
+        <div class="roi-label">More target companies reached per candidate</div>
+      </div>
+      <div class="roi-card fade-up fade-up-d4">
+        <div class="roi-num" data-target="90" data-suffix="%">90%</div>
+        <div class="roi-label">Reduction in missed follow-ups</div>
+      </div>
+      <div class="roi-card fade-up fade-up-d1">
+        <div class="roi-num">0</div>
+        <div class="roi-label">Spec emails written manually</div>
+      </div>
+      <div class="roi-card fade-up fade-up-d2">
+        <div class="roi-num">1</div>
+        <div class="roi-label">Dashboard to manage everything</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── FEATURES ───── -->
+<section id="features" class="section">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label">Feature Deep-Dive</span>
+      <h2 class="section-title">Built for Recruiters. <span class="grad-text">Not for Everyone.</span></h2>
+      <p class="section-sub">Every feature exists to reduce friction between your candidate and a live conversation with a hiring manager.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card fade-up fade-up-d1">
+        <div class="feat-icon-wrap">🚀</div>
+        <div class="feat-title">Candidate-to-Market Automation</div>
+        <div class="feat-desc">Take a candidate from intake to active outreach in a single guided session — without touching a spreadsheet or manually writing a single message.</div>
+        <ul class="feat-bullets">
+          <li>CV or LinkedIn URL as input</li>
+          <li>Automatic profile extraction and structuring</li>
+          <li>Live job matching in real time</li>
+          <li>Outreach ready to send in under 20 minutes</li>
+        </ul>
+      </div>
+      <div class="feat-card fade-up fade-up-d2">
+        <div class="feat-icon-wrap">🏢</div>
+        <div class="feat-title">Competitor Outreach Workflow</div>
+        <div class="feat-desc">Most recruiters target the obvious companies. CandidateIQ maps competitor businesses hiring in the same space — giving you a wider, smarter target list.</div>
+        <ul class="feat-bullets">
+          <li>Competitor company identification</li>
+          <li>Similar-role detection across sectors</li>
+          <li>Expands target universe automatically</li>
+          <li>Recruiter-reviewed before outreach</li>
+        </ul>
+      </div>
+      <div class="feat-card fade-up fade-up-d3">
+        <div class="feat-icon-wrap">✅</div>
+        <div class="feat-title">Recruiter-in-the-Loop HM Selection</div>
+        <div class="feat-desc">You always stay in control. The system surfaces the right hiring managers — you approve who gets contacted. No black-box automation sending messages without your sign-off.</div>
+        <ul class="feat-bullets">
+          <li>Suggested HM profiles with context</li>
+          <li>One-click approve or reject</li>
+          <li>Edit outreach before it goes</li>
+          <li>Full audit trail per contact</li>
+        </ul>
+      </div>
+      <div class="feat-card fade-up fade-up-d1">
+        <div class="feat-icon-wrap">📡</div>
+        <div class="feat-title">Multi-Channel Outreach</div>
+        <div class="feat-desc">LinkedIn connection requests are tracked and followed up automatically. Where an email address can be enriched, email outreach layers in alongside — all from one campaign.</div>
+        <ul class="feat-bullets">
+          <li>LinkedIn connection + follow-up workflow</li>
+          <li>Email enrichment where available</li>
+          <li>Channel status tracked per contact</li>
+          <li>Unified inbox view across channels</li>
+        </ul>
+      </div>
+      <div class="feat-card fade-up fade-up-d2">
+        <div class="feat-icon-wrap">📬</div>
+        <div class="feat-title">Outreach Tracking & Response Logging</div>
+        <div class="feat-desc">Every message sent, every connection accepted, every reply received — logged automatically. You'll always know exactly where you are with every hiring manager.</div>
+        <ul class="feat-bullets">
+          <li>Real-time connection status updates</li>
+          <li>Reply detection from LinkedIn and email</li>
+          <li>Automatic follow-up triggers on acceptance</li>
+          <li>Timestamp and sequence logging</li>
+        </ul>
+      </div>
+      <div class="feat-card fade-up fade-up-d3">
+        <div class="feat-icon-wrap">📁</div>
+        <div class="feat-title">CRM / BD Tracker</div>
+        <div class="feat-desc">Every campaign you run builds your BD pipeline automatically. Hiring managers, companies, and roles are logged — creating a living record of your market activity without manual data entry.</div>
+        <ul class="feat-bullets">
+          <li>Auto-logged company and contact records</li>
+          <li>Campaign history per hiring manager</li>
+          <li>Next action visibility for every thread</li>
+          <li>Exportable for your existing CRM</li>
+        </ul>
+      </div>
+      <div class="feat-card fade-up fade-up-d1" style="grid-column: span 1;">
+        <div class="feat-icon-wrap">👁️</div>
+        <div class="feat-title">Workflow Visibility</div>
+        <div class="feat-desc">A live dashboard showing the status of every candidate, every campaign, and every outreach thread — so nothing slips and you always know your next move.</div>
+        <ul class="feat-bullets">
+          <li>Campaign-level overview across all candidates</li>
+          <li>Stage-by-stage progress tracking</li>
+          <li>Alerts for replies and accepted connections</li>
+          <li>Desk-level reporting for team leads</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── WHY DIFFERENT ───── -->
+<section id="why" class="section" style="background:var(--card2);">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;">
+      <span class="section-label">Why This Is Different</span>
+      <h2 class="section-title">Not Another Tool That <span class="grad-text">Adds to Your Stack</span></h2>
+      <p class="section-sub" style="margin:0 auto;">CandidateIQ isn't a CRM add-on, a generic AI writer, or another LinkedIn chrome extension. It's the only platform built specifically for candidate marketing — end to end.</p>
+    </div>
+    <div class="fade-up" style="overflow-x:auto;margin-top:56px;">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th class="highlight">CandidateIQ</th>
+            <th>Basic CRM</th>
+            <th>Manual LinkedIn</th>
+            <th>Generic AI Writer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Finds live jobs automatically</td>
+            <td class="highlight"><span class="c-yes">✓</span></td>
+            <td><span class="c-no">✗</span></td>
+            <td><span class="c-no">✗</span></td>
+            <td><span class="c-no">✗</span></td>
+          </tr>
+          <tr>
+            <td>Identifies competitor companies</td>
+            <td class="highlight"><span class="c-yes">✓</span></td>
+            <td><span class="c-no">✗</span></td>
+            <td><span class="c-no">✗</span></td>
+            <td><span class="c-no">✗</span></td>
+          </tr>
+          <tr>
+            <td>Surfaces hiring managers</td>
+            <td class="highlight"><span class="c-yes">✓</span></td>
+            <td><span class="c-partial">Partial</span></td>
+            <td><span class="c-no">✗</span></td>
+            <td><span class="c-no">✗</span></td>
+          </tr>
+          <tr>
+            <td>Writes personalised outreach</td>
+            <td class="highlight"><span class="c-yes">✓</span></td>
+            <td><span class="c-no">✗</span></td>
+            <td><span class="c-no">✗</span></td>
+            <td><span class="c-partial">Generic</span></td>
+          </tr>
+          <tr>
+            <td>Sends and tracks LinkedIn connections</td>
+            <td class="highlight"><span class="c-yes">✓</span></td>
+            <td><span class="c-no">✗</span></td>
+            <td>Manual</td>
+            <td><span class="c-no">✗</span></td>
+          </tr>
+          <tr>
+            <td>Auto follow-up after acceptance</td>
+            <td class="highlight"><span class="c-yes">✓</span></td>
+            <td><span class="c-no">✗</span></td>
+            <td><span class="c-no">✗</span></td>
+            <td><span class="c-no">✗</span></td>
+          </tr>
+          <tr>
+            <td>Email enrichment</td>
+            <td class="highlight"><span class="c-yes">✓</span></td>
+            <td><span class="c-partial">Varies</span></td>
+            <td><span class="c-no">✗</span></td>
+            <td><span class="c-no">✗</span></td>
+          </tr>
+          <tr>
+            <td>Unified response tracking</td>
+            <td class="highlight"><span class="c-yes">✓</span></td>
+            <td><span class="c-partial">Manual log</span></td>
+            <td><span class="c-no">✗</span></td>
+            <td><span class="c-no">✗</span></td>
+          </tr>
+          <tr>
+            <td>Recruiter-in-the-loop control</td>
+            <td class="highlight"><span class="c-yes">✓</span></td>
+            <td><span class="c-yes">✓</span></td>
+            <td><span class="c-yes">✓</span></td>
+            <td><span class="c-partial">Review only</span></td>
+          </tr>
+          <tr>
+            <td>Campaign & BD dashboard</td>
+            <td class="highlight"><span class="c-yes">✓</span></td>
+            <td><span class="c-yes">✓</span></td>
+            <td><span class="c-no">✗</span></td>
+            <td><span class="c-no">✗</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ───── CRM / TRACKING ───── -->
+<section id="crm" class="section">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label">CRM & Tracking</span>
+      <h2 class="section-title">Every Thread. Every Reply. <span class="grad-text">One View.</span></h2>
+      <p class="section-sub">No more switching between LinkedIn, your inbox, and a spreadsheet. CandidateIQ logs every touchpoint automatically and surfaces what needs your attention next.</p>
+    </div>
+    <div class="crm-mock fade-up fade-up-d1">
+      <div class="crm-topbar">
+        <div class="crm-topbar-title">Outreach Tracker — James Wilson Campaign</div>
+        <div class="crm-topbar-meta">14 contacts · 3 replies · Last updated 2 mins ago</div>
+      </div>
+      <div class="crm-body">
+        <div class="crm-filter-row">
+          <div class="crm-filter active">All</div>
+          <div class="crm-filter">Connection Sent</div>
+          <div class="crm-filter">Accepted</div>
+          <div class="crm-filter">Replied</div>
+          <div class="crm-filter">Email Outreach</div>
+          <div class="crm-filter">Needs Follow-up</div>
+        </div>
+        <div class="crm-table-wrap">
+          <table class="crm-table">
+            <thead>
+              <tr>
+                <th>Hiring Manager</th>
+                <th>Company</th>
+                <th>Channels</th>
+                <th>Connection</th>
+                <th>Last Message</th>
+                <th>Response</th>
+                <th>Next Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="name-cell">
+                    <div class="avatar">SC</div>
+                    <div class="name-cell-text">
+                      <div class="name">Sarah Chen</div>
+                      <div class="role">VP Engineering, Stripe</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size:13px;color:var(--text-muted)">Stripe</td>
+                <td>
+                  <div class="channel-icons">
+                    <div class="ch-icon ch-li" title="LinkedIn">in</div>
+                    <div class="ch-icon ch-em" title="Email">@</div>
+                  </div>
+                </td>
+                <td><span class="status-badge badge-accepted">Accepted</span></td>
+                <td style="font-size:12px;color:var(--text-muted)">Follow-up · 2d ago</td>
+                <td><span class="status-badge badge-replied">Replied ✓</span></td>
+                <td><span class="next-action">📅 Book call</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="name-cell">
+                    <div class="avatar">DF</div>
+                    <div class="name-cell-text">
+                      <div class="name">Dan Frost</div>
+                      <div class="role">CTO, Monzo</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size:13px;color:var(--text-muted)">Monzo</td>
+                <td>
+                  <div class="channel-icons">
+                    <div class="ch-icon ch-li" title="LinkedIn">in</div>
+                  </div>
+                </td>
+                <td><span class="status-badge badge-sent">Sent</span></td>
+                <td style="font-size:12px;color:var(--text-muted)">Connection · 1d ago</td>
+                <td><span class="status-badge badge-pending">Pending</span></td>
+                <td style="font-size:12px;color:var(--text-muted)">Awaiting acceptance</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="name-cell">
+                    <div class="avatar">KP</div>
+                    <div class="name-cell-text">
+                      <div class="name">Kim Park</div>
+                      <div class="role">Head of Product, Revolut</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size:13px;color:var(--text-muted)">Revolut</td>
+                <td>
+                  <div class="channel-icons">
+                    <div class="ch-icon ch-li" title="LinkedIn">in</div>
+                    <div class="ch-icon ch-em" title="Email">@</div>
+                  </div>
+                </td>
+                <td><span class="status-badge badge-accepted">Accepted</span></td>
+                <td style="font-size:12px;color:var(--text-muted)">Email · 3d ago</td>
+                <td><span class="status-badge badge-sent">Follow-up sent</span></td>
+                <td><span class="next-action">⏰ Chase in 2d</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="name-cell">
+                    <div class="avatar">RL</div>
+                    <div class="name-cell-text">
+                      <div class="name">Rachel Liu</div>
+                      <div class="role">Managing Director, Wise</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size:13px;color:var(--text-muted)">Wise</td>
+                <td>
+                  <div class="channel-icons">
+                    <div class="ch-icon ch-li" title="LinkedIn">in</div>
+                  </div>
+                </td>
+                <td><span class="status-badge badge-sent">Sent</span></td>
+                <td style="font-size:12px;color:var(--text-muted)">Connection · 4h ago</td>
+                <td><span class="status-badge badge-pending">Pending</span></td>
+                <td style="font-size:12px;color:var(--text-muted)">Awaiting acceptance</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="name-cell">
+                    <div class="avatar">MB</div>
+                    <div class="name-cell-text">
+                      <div class="name">Marcus Bell</div>
+                      <div class="role">Eng Director, Klarna</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size:13px;color:var(--text-muted)">Klarna</td>
+                <td>
+                  <div class="channel-icons">
+                    <div class="ch-icon ch-li" title="LinkedIn">in</div>
+                    <div class="ch-icon ch-em" title="Email">@</div>
+                  </div>
+                </td>
+                <td><span class="status-badge badge-accepted">Accepted</span></td>
+                <td style="font-size:12px;color:var(--text-muted)">Follow-up · 5d ago</td>
+                <td><span class="status-badge badge-replied">Replied ✓</span></td>
+                <td><span class="next-action">📞 Call booked</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── CTA ───── -->
+<section id="cta">
+  <div class="cta-inner fade-up">
+    <span class="section-label">Get Started</span>
+    <h2 class="cta-title">Your Next Placement Starts With a <span class="grad-text">20-Minute Campaign</span></h2>
+    <p class="cta-sub">See how CandidateIQ can replace hours of manual candidate marketing with a workflow your whole desk can use from day one. No long onboarding. No complex setup.</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-primary" style="font-size:16px;padding:15px 32px;">
+        Book a Demo →
+      </a>
+      <a href="#how" class="btn-outline" style="font-size:16px;padding:14px 32px;">See How It Works</a>
+    </div>
+    <div class="cta-trust">
+      <div class="cta-trust-item">No setup fee</div>
+      <div class="cta-trust-item">Works with your existing LinkedIn</div>
+      <div class="cta-trust-item">Onboarded in a day</div>
+      <div class="cta-trust-item">Cancel anytime</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── FAQ ───── -->
+<section id="faq" class="section">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Questions Recruiters <span class="grad-text">Actually Ask</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item fade-up fade-up-d1">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Is this fully automated or recruiter-controlled?</span>
+          <div class="faq-chevron">▼</div>
+        </div>
+        <div class="faq-a">
+          CandidateIQ is designed to be recruiter-in-the-loop. The system does the heavy lifting — finding jobs, identifying hiring managers, drafting messages — but you review and approve everything before it goes out. You stay in control of who gets contacted and what's said on your behalf. Think of it as a very capable assistant, not a black box.
+        </div>
+      </div>
+      <div class="faq-item fade-up fade-up-d2">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Does it replace my CRM?</span>
+          <div class="faq-chevron">▼</div>
+        </div>
+        <div class="faq-a">
+          It can act as a CRM for your candidate marketing activity — logging every contact, campaign, and conversation automatically. If you already use a CRM like Bullhorn, Vincere, or JobAdder, CandidateIQ can export data to slot into your existing workflow. It's additive, not a replacement unless you want it to be.
+        </div>
+      </div>
+      <div class="faq-item fade-up fade-up-d3">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Can it work with LinkedIn and email?</span>
+          <div class="faq-chevron">▼</div>
+        </div>
+        <div class="faq-a">
+          Yes. CandidateIQ handles LinkedIn connection requests, follow-up messages after acceptance, and — where an email address can be enriched — email outreach as well. All channel activity is tracked in one unified view. You don't need to switch between LinkedIn and your inbox to see what's going on.
+        </div>
+      </div>
+      <div class="faq-item fade-up fade-up-d1">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>How personalised is the outreach?</span>
+          <div class="faq-chevron">▼</div>
+        </div>
+        <div class="faq-a">
+          Properly personalised — not just swapping in a first name. The system uses the candidate's actual experience, the hiring manager's role, the company's live job openings, and the sector context to write outreach that reads like it was crafted individually. You can edit before sending, and the tone matches a professional recruiter — not a chatbot.
+        </div>
+      </div>
+      <div class="faq-item fade-up fade-up-d2">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Can I use it for retained and contingent search?</span>
+          <div class="faq-chevron">▼</div>
+        </div>
+        <div class="faq-a">
+          Yes. The workflow is flexible enough to support both. For retained work, you can run targeted, higher-touch campaigns to a curated list of hiring managers. For contingent desks, the volume-based automation means you can run more candidate marketing in less time without increasing headcount. It scales to how you work.
+        </div>
+      </div>
+      <div class="faq-item fade-up fade-up-d3">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>What kind of recruiters is it best for?</span>
+          <div class="faq-chevron">▼</div>
+        </div>
+        <div class="faq-a">
+          CandidateIQ is built for agency recruiters, executive search consultants, and contingent desks who actively market candidates to hiring managers — rather than just posting jobs and waiting. If you spend time manually writing spec emails, tracking LinkedIn threads, or losing candidates to poor follow-up processes, this is built for you. It works for individual consultants and teams alike.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── FOOTER ───── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Candidate<span>IQ</span></div>
+    <div class="footer-links">
+      <a href="#">Product</a>
+      <a href="#">Pricing</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 CandidateIQ. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // ── Intersection Observer for fade-up ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── FAQ accordion ──
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const answer = item.querySelector('.faq-a');
+    const isOpen = item.classList.contains('open');
+    // close all
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-a').classList.remove('open');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.classList.add('open');
+    }
+  }
+
+  // ── Animated counters ──
+  const counterEls = document.querySelectorAll('.roi-num[data-target]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.getAttribute('data-target'));
+        const suffix = el.getAttribute('data-suffix') || '';
+        let start = 0;
+        const duration = 1400;
+        const startTime = performance.now();
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.round(eased * target);
+          el.textContent = current + suffix;
+          if (progress < 1) requestAnimationFrame(step);
+          else el.textContent = target + suffix;
+        }
+        requestAnimationFrame(step);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counterEls.forEach(el => counterObserver.observe(el));
+
+  // ── Smooth scroll for nav links ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
