@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Revendo × Pier Protect</title>
+<style>
+@font-face{font-family:'Albert Sans';src:url('assets/fonts/variable.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:block;}
+:root{
+  --navy:#11144D; --navy2:#1B2270; --ink:#1B1D2B; --grey:#6B6E80; --grey2:#9CA0B2;
+  --line:#E3E5EF; --soft:#F5F6FA; --soft2:#EDEFF6; --steel:#3D47A6; --steel2:#5A64C0;
+  --steel-tint:#ECEEFA; --white:#fff; --revendo:#2E2E2E; --pad:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+html,body{font-family:'Albert Sans',sans-serif;color:var(--ink);}
+.slide{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--white);page-break-after:always;}
+.slide:last-child{page-break-after:auto;}
+.navy{background:radial-gradient(120% 140% at 85% 10%,#1E2680 0%,#141A5E 45%,#0E123F 100%);color:#fff;}
+
+/* type */
+.kicker{font-size:12.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--steel);}
+.navy .kicker{color:#9AA2E6;}
+.title{font-weight:800;color:var(--navy);line-height:1.11;letter-spacing:-.018em;}
+.navy .title{color:#fff;}
+.lead{font-weight:400;color:var(--grey);line-height:1.5;}
+.navy .lead{color:#C5C8E6;}
+.rule{width:50px;height:3px;background:var(--steel);border-radius:2px;}
+
+/* decorative rings (circular-economy / pier-arc motif) */
+.rings{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.ring{position:absolute;border-radius:50%;border:1.5px solid rgba(17,20,77,.045);}
+.navy .ring{border-color:rgba(255,255,255,.07);}
+.ring.r1{width:720px;height:720px;right:-230px;bottom:-300px;}
+.ring.r2{width:480px;height:480px;right:-110px;bottom:-190px;border-color:rgba(17,20,77,.06);}
+.navy .ring.r2{border-color:rgba(255,255,255,.05);}
+
+/* co-brand mark — every slide */
+.mark{position:absolute;top:34px;right:var(--pad);display:flex;align-items:center;gap:14px;z-index:6;}
+.mark .rev{font-weight:800;font-size:16px;letter-spacing:-.03em;color:var(--revendo);text-transform:lowercase;}
+.mark .bar{width:1px;height:19px;background:var(--line);}
+.mark img{height:21px;display:block;}
+.navy .mark .rev{color:#fff;} .navy .mark .bar{background:rgba(255,255,255,.28);}
+
+/* footer */
+.ft{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.05em;color:var(--grey2);z-index:6;}
+.ft .ln{position:absolute;left:0;right:0;top:-14px;height:1px;background:var(--line);}
+.navy .ft{color:#888EC0;} .navy .ft .ln{background:rgba(255,255,255,.13);}
+.ft .pg b{color:var(--steel);font-weight:800;letter-spacing:.08em;}
+.navy .ft .pg b{color:#fff;}
+
+.head{position:absolute;top:78px;left:var(--pad);right:var(--pad);}
+.head h1{font-size:31px;max-width:960px;}
+.head .rule{margin-top:16px;}
+.rev-word{font-weight:800;letter-spacing:-.03em;text-transform:lowercase;color:var(--revendo);}
+
+/* ===== S1 COVER ===== */
+#s1{background:#0E123F;}
+#s1 .photo{position:absolute;inset:0;background:url('assets/cover_pier.jpg') center 36%/cover no-repeat;}
+#s1 .ov{position:absolute;inset:0;background:linear-gradient(100deg,#0C1038 34%,rgba(13,17,66,.86) 60%,rgba(22,30,108,.42) 100%);}
+#s1 .rings .ring{border-color:rgba(255,255,255,.08);}
+#s1 .top{position:absolute;top:44px;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between;z-index:3;}
+#s1 .top img{height:34px;}
+#s1 .powered{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#A9AEDC;font-weight:600;}
+#s1 .hero{position:absolute;left:var(--pad);top:236px;right:var(--pad);z-index:3;}
+#s1 .kick{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#9AA2E6;font-weight:700;margin-bottom:22px;display:flex;align-items:center;gap:14px;}
+#s1 .kick:before{content:"";width:34px;height:2px;background:var(--steel2);}
+#s1 h1{font-size:60px;font-weight:900;line-height:1.03;letter-spacing:-.025em;color:#fff;}
+#s1 .sub{margin-top:24px;font-size:20px;line-height:1.45;color:#CFD2EC;font-weight:400;max-width:680px;}
+#s1 .bot{position:absolute;left:var(--pad);right:var(--pad);bottom:40px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.16);padding-top:18px;font-size:12px;letter-spacing:.05em;color:#9498C8;z-index:3;}
+#s1 .bot .rev-word{color:#fff;font-size:19px;}
+
+/* ===== S2 OPENING ===== */
+#s2 .wrap{position:absolute;top:120px;left:var(--pad);right:var(--pad);display:flex;gap:56px;}
+#s2 .left{width:560px;}
+#s2 h1{font-size:32px;}
+#s2 .lead{font-size:16.5px;margin-top:18px;max-width:520px;}
+#s2 .stripe{display:flex;margin-top:30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+#s2 .st{flex:1;padding:18px 0;border-right:1px solid var(--line);}
+#s2 .st:last-child{border-right:none;padding-left:20px;}
+#s2 .st:not(:first-child){padding-left:20px;}
+#s2 .st .n{font-size:25px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1;}
+#s2 .st .n small{font-size:15px;color:var(--grey);font-weight:700;}
+#s2 .st .l{font-size:11.5px;color:var(--grey);margin-top:6px;line-height:1.3;font-weight:500;}
+#s2 .stack{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding-top:4px;position:relative;}
+#s2 .slabel{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);font-weight:700;margin-bottom:2px;}
+.layer{border-radius:12px;padding:16px 20px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 18px rgba(17,20,77,.10);}
+.layer .ix{font-size:11px;font-weight:800;opacity:.5;}
+.layer.l1{background:#0F1346;color:#fff;}
+.layer.l2{background:#222A77;color:#fff;}
+.layer.l3{background:#3B45A0;color:#fff;}
+.layer.miss{background:#fff;border:2px dashed var(--steel2);color:var(--steel);box-shadow:none;font-weight:800;}
+.layer.miss .plus{width:24px;height:24px;border-radius:50%;background:var(--steel);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;}
+.layer.miss .tag{margin-left:auto;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--steel2);font-weight:800;}
+
+/* ===== S3 CARDS ===== */
+#s3 .cards{position:absolute;top:248px;left:var(--pad);right:var(--pad);display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 26px 24px;min-height:250px;position:relative;box-shadow:0 10px 30px rgba(17,20,77,.06);overflow:hidden;}
+.vcard .bar{height:5px;margin:0 -26px 22px;background:var(--navy);}
+.vcard:nth-child(2) .bar{background:var(--steel);}
+.vcard:nth-child(3) .bar{background:var(--steel2);}
+.vcard .ic{width:48px;height:48px;border-radius:12px;background:var(--steel-tint);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.vcard h3{font-size:18px;font-weight:800;color:var(--navy);line-height:1.25;margin-bottom:10px;}
+.vcard p{font-size:14px;color:var(--grey);line-height:1.5;}
+.vcard .num{position:absolute;top:22px;right:24px;font-size:13px;font-weight:800;color:var(--grey2);}
+.comfort{margin-top:14px;display:flex;gap:8px;}
+.tagchip{font-size:11.5px;font-weight:700;color:var(--steel);background:var(--steel-tint);border-radius:20px;padding:6px 13px;}
+
+/* ===== S4 PROOF (navy) ===== */
+#s4 .head h1{max-width:1000px;}
+#s4 .sub{position:absolute;top:180px;left:var(--pad);right:var(--pad);font-size:15.5px;color:#C5C8E6;line-height:1.5;max-width:1000px;}
+#s4 .stats{position:absolute;top:290px;left:var(--pad);right:var(--pad);display:grid;grid-template-columns:repeat(3,1fr);}
+.stat{padding:20px 32px;border-left:1px solid rgba(255,255,255,.13);}
+.stat:nth-child(3n+1){border-left:none;padding-left:0;}
+.stat .n{font-size:44px;font-weight:900;color:#fff;letter-spacing:-.025em;line-height:1;}
+.stat .n small{font-size:24px;font-weight:800;color:#9AA2E6;}
+.stat .l{font-size:13px;color:#B4B8DE;margin-top:10px;line-height:1.35;font-weight:500;}
+#s4 .stats .stat:nth-child(n+4){margin-top:30px;border-top:1px solid rgba(255,255,255,.13);padding-top:28px;}
+#s4 .note{position:absolute;bottom:60px;left:var(--pad);font-size:11.5px;color:#7E84B8;font-weight:500;}
+
+/* ===== S5 SWISS ===== */
+#s5 .cross{position:absolute;right:46px;top:120px;width:240px;height:240px;opacity:.05;}
+#s5 .big{position:absolute;top:206px;left:var(--pad);display:flex;}
+.bigstat{padding-right:44px;margin-right:44px;border-right:1px solid var(--line);}
+.bigstat:last-child{border-right:none;}
+.bigstat .n{font-size:52px;font-weight:900;color:var(--navy);letter-spacing:-.03em;line-height:.95;}
+.bigstat .n .u{font-size:21px;font-weight:700;color:var(--grey);}
+.bigstat .l{font-size:13px;color:var(--grey);margin-top:12px;line-height:1.4;font-weight:500;max-width:236px;}
+.bigstat .src{font-size:10.5px;color:var(--grey2);margin-top:9px;font-weight:500;}
+#s5 .gap{position:absolute;left:var(--pad);right:var(--pad);bottom:78px;background:var(--navy);border-radius:16px;padding:26px 32px;display:flex;gap:26px;align-items:center;overflow:hidden;box-shadow:0 14px 34px rgba(17,20,77,.22);}
+#s5 .gap .lab{font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#9AA2E6;white-space:nowrap;border-right:1px solid rgba(255,255,255,.2);padding-right:24px;}
+#s5 .gap p{color:#E6E8F8;font-size:15px;line-height:1.5;font-weight:400;position:relative;}
+#s5 .gap b{color:#fff;font-weight:700;}
+
+/* ===== S6 TABLE ===== */
+#s6 .head h1{font-size:29px;}
+#s6 .tbl{position:absolute;top:176px;left:var(--pad);right:var(--pad);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(17,20,77,.06);}
+#s6 table{width:100%;border-collapse:collapse;}
+#s6 th,#s6 td{text-align:left;padding:11px 24px;font-size:14px;}
+#s6 thead th{background:var(--navy);color:#fff;font-weight:700;font-size:12.5px;}
+#s6 thead th.pp{background:var(--steel);}
+#s6 thead th:first-child{color:#A9AEDC;font-weight:600;}
+#s6 td.feat{font-weight:600;color:var(--ink);width:34%;}
+#s6 td.pp{font-weight:700;color:var(--navy);background:var(--steel-tint);width:33%;}
+#s6 td.ho{color:var(--grey);width:33%;}
+#s6 .ck{display:inline-flex;width:17px;height:17px;border-radius:50%;background:var(--steel);color:#fff;align-items:center;justify-content:center;font-size:10px;margin-right:9px;vertical-align:-3px;}
+#s6 .xm{display:inline-flex;width:17px;height:17px;border-radius:50%;background:#E3E5EF;color:#8A8EA0;align-items:center;justify-content:center;font-size:10px;margin-right:9px;vertical-align:-3px;font-weight:700;}
+#s6 tbody tr{border-top:1px solid var(--line);}
+#s6 tbody tr:nth-child(even) td.feat,#s6 tbody tr:nth-child(even) td.ho{background:#FAFBFD;}
+#s6 .fs{position:absolute;bottom:60px;left:var(--pad);display:flex;align-items:center;gap:16px;}
+#s6 .fs .n{font-size:30px;font-weight:900;color:var(--navy);letter-spacing:-.02em;}
+#s6 .fs p{font-size:13px;color:var(--grey);line-height:1.4;font-weight:500;}
+
+/* ===== S7 LEGAL (navy) ===== */
+#s7 .head h1{font-size:30px;}
+#s7 .lead2{position:absolute;top:172px;left:var(--pad);right:var(--pad);font-size:15.5px;color:#C5C8E6;line-height:1.5;max-width:970px;}
+#s7 .ch{position:absolute;top:264px;left:var(--pad);right:var(--pad);border:1px dashed rgba(255,255,255,.22);border-radius:16px;padding:22px 22px 24px;}
+#s7 .chlab{position:absolute;top:-11px;left:24px;background:#141A5E;padding:0 12px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#9AA2E6;}
+#s7 .flow{display:flex;align-items:stretch;}
+.fbox{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:13px;padding:18px;text-align:center;display:flex;flex-direction:column;justify-content:center;}
+.fbox .r{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#9AA2E6;margin-bottom:9px;}
+.fbox h4{font-size:15.5px;font-weight:800;color:#fff;line-height:1.25;}
+.fbox p{font-size:12px;color:#B4B8DE;margin-top:7px;line-height:1.4;}
+.fbox.cust{background:rgba(91,100,192,.22);border-color:var(--steel2);}
+.farrow{display:flex;align-items:center;justify-content:center;width:38px;color:#6F75B8;font-size:22px;flex:0 0 38px;}
+#s7 .data{position:absolute;bottom:74px;left:var(--pad);right:var(--pad);display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:15px 22px;}
+#s7 .data .lab{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#888EC0;white-space:nowrap;}
+#s7 .data p{font-size:13px;color:#D2D5EE;line-height:1.45;}
+#s7 .data b{color:#fff;}
+#s7 .counsel{position:absolute;bottom:46px;left:var(--pad);font-size:12px;color:#888EC0;font-weight:600;}
+.brk{color:#A9B0EE;font-weight:700;}
+
+/* ===== S8 JOURNEY ===== */
+#s8 .steps{position:absolute;top:212px;left:var(--pad);right:340px;display:flex;}
+.jstep{flex:1;position:relative;padding-right:20px;}
+.jstep:last-child{padding-right:0;}
+.jtop{display:flex;align-items:center;margin-bottom:16px;}
+.jnum{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;flex:0 0 40px;}
+.jstep .connect{height:2px;background:var(--line);flex:1;margin-left:4px;}
+.jstep:last-child .connect{display:none;}
+.jstep h4{font-size:15px;font-weight:800;color:var(--navy);line-height:1.25;margin-bottom:8px;}
+.jstep p{font-size:12.5px;color:var(--grey);line-height:1.48;padding-right:10px;}
+#s8 .phone{position:absolute;right:64px;top:196px;width:172px;}
+#s8 .callout{position:absolute;bottom:74px;left:var(--pad);right:340px;background:var(--soft);border-left:4px solid var(--steel);border-radius:0 12px 12px 0;padding:18px 24px;}
+#s8 .callout p{font-size:15.5px;color:var(--navy);font-weight:600;line-height:1.45;}
+
+/* ===== S9 SPLIT ===== */
+#s9 .split{position:absolute;top:208px;left:var(--pad);right:var(--pad);display:flex;gap:24px;align-items:stretch;}
+#s9 .pier{flex:1.5;background:radial-gradient(120% 160% at 90% 0%,#222A77,#101549);border-radius:20px;padding:30px 34px;position:relative;overflow:hidden;box-shadow:0 16px 38px rgba(17,20,77,.2);}
+#s9 .pier .lab{font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#9AA2E6;margin-bottom:8px;}
+#s9 .pier .h{font-size:21px;font-weight:800;color:#fff;margin-bottom:20px;}
+#s9 .runs{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.runitem{display:flex;align-items:center;gap:13px;color:#fff;font-size:15px;font-weight:600;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:13px 16px;}
+.runitem svg{flex:0 0 20px;}
+#s9 .rev{flex:1;background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10px 30px rgba(17,20,77,.07);}
+#s9 .rev .lab{font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin-bottom:16px;}
+#s9 .rev .one{width:46px;height:46px;border-radius:12px;background:var(--steel-tint);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+#s9 .rev .big{font-size:26px;font-weight:800;color:var(--navy);line-height:1.18;letter-spacing:-.01em;}
+#s9 .rev .small{font-size:13px;color:var(--grey);margin-top:14px;line-height:1.5;}
+#s9 .tag{position:absolute;bottom:64px;left:var(--pad);font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-.01em;}
+#s9 .tag span{color:var(--steel);}
+
+/* ===== S10 BENEFITS (navy) ===== */
+#s10 .head h1{max-width:1010px;}
+#s10 .cards{position:absolute;top:250px;left:var(--pad);right:var(--pad);display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.bcard{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:24px 22px;min-height:216px;display:flex;flex-direction:column;}
+.bcard .ic{width:46px;height:46px;border-radius:12px;background:rgba(91,100,192,.2);display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.bcard h3{font-size:16.5px;font-weight:800;color:#fff;line-height:1.3;}
+.bcard p{font-size:12.5px;color:#B4B8DE;line-height:1.5;margin-top:auto;padding-top:14px;}
+#s10 .note{position:absolute;bottom:60px;left:var(--pad);font-size:11.5px;color:#7E84B8;font-weight:500;}
+
+/* ===== S11 ROADMAP ===== */
+#s11 .road{position:absolute;top:236px;left:var(--pad);right:var(--pad);}
+#s11 .track{position:absolute;top:20px;left:9%;right:9%;height:2px;background:var(--line);}
+#s11 .stages{display:flex;position:relative;}
+.hstage{flex:1;padding:0 14px;text-align:center;}
+.hdot{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;margin:0 auto 22px;position:relative;z-index:2;box-shadow:0 0 0 6px #fff;}
+.hstage.s1 .hdot{background:var(--navy);}
+.hstage.s2 .hdot{background:var(--steel);}
+.hstage.s3 .hdot{background:var(--steel2);}
+.hstage .ph{font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--grey);margin-bottom:10px;}
+.hstage .ph b{color:var(--steel);}
+.hstage h3{font-size:18px;font-weight:800;color:var(--navy);line-height:1.26;margin-bottom:10px;}
+.hstage p{font-size:13px;color:var(--grey);line-height:1.5;max-width:300px;margin:0 auto;}
+#s11 .note{position:absolute;bottom:72px;left:0;right:0;text-align:center;font-size:15px;color:var(--navy);font-weight:600;font-style:italic;}
+
+/* ===== S12 CLOSE (navy) ===== */
+#s12 .photo{position:absolute;right:0;bottom:0;width:46%;height:150px;background:url('assets/pier_aerial.jpg') center/cover no-repeat;opacity:.16;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);}
+#s12 .inner{position:absolute;top:100px;left:var(--pad);right:var(--pad);}
+#s12 h1{font-size:37px;font-weight:800;color:#fff;line-height:1.12;letter-spacing:-.018em;max-width:880px;}
+#s12 .rule{margin-top:20px;background:var(--steel2);}
+#s12 .cols{display:flex;gap:56px;margin-top:38px;}
+#s12 .cbox{flex:1;}
+#s12 .cbox h4{font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#9AA2E6;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.14);}
+#s12 .cbox.you h4{color:#888EC0;}
+#s12 li{list-style:none;display:flex;gap:13px;align-items:flex-start;color:#E2E4F4;font-size:15.5px;line-height:1.4;margin-bottom:13px;}
+#s12 li .d{width:6px;height:6px;border-radius:50%;background:var(--steel2);margin-top:8px;flex:0 0 6px;}
+#s12 .you li .d{background:#6E74A8;}
+#s12 .close{margin-top:22px;font-size:17px;color:#fff;font-weight:700;}
+#s12 .cta{position:absolute;bottom:42px;left:var(--pad);right:var(--pad);border-top:1px solid rgba(255,255,255,.16);padding-top:18px;display:flex;align-items:center;justify-content:space-between;z-index:3;}
+#s12 .cta .url{font-size:16px;font-weight:700;color:#fff;}
+#s12 .cta .br{display:flex;align-items:center;gap:14px;}
+#s12 .cta .rev-word{color:#fff;font-size:16px;}
+#s12 .cta .bar{width:1px;height:18px;background:rgba(255,255,255,.3);}
+#s12 .cta img{height:26px;}
+</style>
+</head>
+<body>
+
+<!-- ===== S1 COVER ===== -->
+<section class="slide navy" id="s1">
+  <div class="photo"></div><div class="ov"></div>
+  <div class="rings"><div class="ring r1"></div><div class="ring r2"></div></div>
+  <div class="top">
+    <img src="assets/pierprotect_white.png">
+    <div class="powered">Powered by Pier Insurance</div>
+  </div>
+  <div class="hero">
+    <div class="kick">Partnership proposal</div>
+    <h1>Device protection,<br>run for you,<br>built around Revendo.</h1>
+    <div class="sub">Protection as the recurring layer your circular business is missing — fully managed, behind your brand.</div>
+  </div>
+  <div class="bot">
+    <span class="rev-word">revendo</span>
+    <span>Confidential — C2&nbsp;&nbsp;·&nbsp;&nbsp;<span class="brk">[Regulatory entity to confirm]</span>&nbsp;&nbsp;·&nbsp;&nbsp;June 2026</span>
+  </div>
+</section>
+
+<!-- ===== S2 OPENING ===== -->
+<section class="slide" id="s2">
+  <div class="rings"><div class="ring r1"></div></div>
+  <div class="mark"><span class="rev">revendo</span><span class="bar"></span><img src="assets/pierprotect_navy.png"></div>
+  <div class="wrap">
+    <div class="left">
+      <div class="kicker">The opening</div>
+      <h1 class="title" style="margin-top:14px">Revendo has built a recurring, circular business. Protection is the layer that's still missing.</h1>
+      <div class="rule" style="margin-top:16px"></div>
+      <p class="lead">With Revendo Mobile, you're moving from one-off sales into recurring relationships. Device protection is the natural next layer — and today you don't offer it.</p>
+      <div class="stripe">
+        <div class="st"><div class="n">~250k</div><div class="l">devices a year, 9 stores + online</div></div>
+        <div class="st"><div class="n">~90%</div><div class="l">of them smartphones</div></div>
+        <div class="st"><div class="n">Apple<br>AASP</div><div class="l">Authorised Service Provider</div></div>
+        <div class="st"><div class="n">4.8<small> /5</small></div><div class="l">across 12,000+ reviews</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="slabel">The Revendo stack</div>
+      <div class="layer l1"><span class="ix">01</span> Refurbished device retail</div>
+      <div class="layer l2"><span class="ix">02</span> Trade-in &amp; circular model</div>
+      <div class="layer l3"><span class="ix">03</span> Revendo Mobile — recurring</div>
+      <div class="layer miss"><span class="plus">+</span> Device protection <span class="tag">The layer we add</span></div>
+    </div>
+  </div>
+  <div class="ft"><div class="ln"></div><span class="pg"><b>02</b> / 12</span><span>Revendo × Pier Protect · Confidential — C2</span></div>
+</section>
+
+<!-- ===== S3 PROPOSING ===== -->
+<section class="slide" id="s3">
+  <div class="rings"><div class="ring r1"></div></div>
+  <div class="mark"><span class="rev">revendo</span><span class="bar"></span><img src="assets/pierprotect_navy.png"></div>
+  <div class="head">
+    <div class="kicker">What we're proposing</div>
+    <h1 style="margin-top:14px">A protection programme we run for you, behind your brand, that earns from day one.</h1>
+    <div class="rule"></div>
+  </div>
+  <div class="cards">
+    <div class="vcard"><div class="bar"></div><span class="num">01</span>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3D47A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+      <h3>Fully managed by Pier</h3>
+      <p>End-to-end, carrying the Revendo brand. Your customers see Revendo; we run everything behind it.</p>
+    </div>
+    <div class="vcard"><div class="bar"></div><span class="num">02</span>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3D47A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></div>
+      <h3>Light to set up, earning from day one</h3>
+      <p>Recurring commission on devices you already sell — with minimal lift on your side.</p>
+    </div>
+    <div class="vcard"><div class="bar"></div><span class="num">03</span>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3D47A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>Two things to give you comfort today</h3>
+      <p>The legal route in Switzerland, and a customer journey your buyers will trust.</p>
+      <div class="comfort"><span class="tagchip">Legal route</span><span class="tagchip">Customer journey</span></div>
+    </div>
+  </div>
+  <div class="ft"><div class="ln"></div><span class="pg"><b>03</b> / 12</span><span>Revendo × Pier Protect · Confidential — C2</span></div>
+</section>
+
+<!-- ===== S4 WHY PIER (navy) ===== -->
+<section class="slide navy" id="s4">
+  <div class="rings"><div class="ring r1"></div><div class="ring r2"></div></div>
+  <div class="mark"><span class="rev">revendo</span><span class="bar"></span><img src="assets/pierprotect_white.png"></div>
+  <div class="head">
+    <div class="kicker">Why Pier</div>
+    <h1 class="title" style="margin-top:14px">25+ years building insurance for mobile devices — and we run the whole programme in-house.</h1>
+  </div>
+  <div class="sub">Product, journey, billing, claims and customer service all sit with us. Underwriting sits with our insurer partner, Collinson.</div>
+  <div class="stats">
+    <div class="stat"><div class="n">25<small>+</small></div><div class="l">years building cover for mobile phones, since the late 1990s</div></div>
+    <div class="stat"><div class="n">1M<small>+</small></div><div class="l">devices protected to date</div></div>
+    <div class="stat"><div class="n">95<small>%+</small></div><div class="l">of claims settled</div></div>
+    <div class="stat"><div class="n">Seconds</div><div class="l">average call answer time</div></div>
+    <div class="stat"><div class="n">4.6–4.7</div><div class="l">strong independent customer ratings</div></div>
+    <div class="stat"><div class="n">UK &amp; Europe</div><div class="l">device and refurbished-device retailers</div></div>
+  </div>
+  <div class="note">Proof points indicative — exact figures to be confirmed before issue. Underwriting: Collinson.</div>
+  <div class="ft"><div class="ln"></div><span class="pg"><b>04</b> / 12</span><span>Revendo × Pier Protect · Confidential — C2</span></div>
+</section>
+
+<!-- ===== S5 SWISS ===== -->
+<section class="slide" id="s5">
+  <div class="rings"><div class="ring r1"></div></div>
+  <svg class="cross" viewBox="0 0 32 32"><rect width="32" height="32" rx="3" fill="#11144D"/><rect x="13" y="6" width="6" height="20" fill="#fff"/><rect x="6" y="13" width="20" height="6" fill="#fff"/></svg>
+  <div class="mark"><span class="rev">revendo</span><span class="bar"></span><img src="assets/pierprotect_navy.png"></div>
+  <div class="head">
+    <div class="kicker">The Swiss opportunity</div>
+    <h1 style="margin-top:14px">Switzerland already insures heavily — and nothing on the market is built for refurbished.</h1>
+    <div class="rule"></div>
+  </div>
+  <div class="big">
+    <div class="bigstat"><div class="n">#5</div><div class="l">in the world for insurance density — <b>USD 6,830</b> per person</div><div class="src">Swiss Re, 2023</div></div>
+    <div class="bigstat"><div class="n">96<span class="u">%</span></div><div class="l">used a smartphone as their main way to get online (2023)</div><div class="src">Swiss Federal Statistical Office</div></div>
+    <div class="bigstat"><div class="n">CHF&nbsp;6–21<span class="u"> /mo</span></div><div class="l">existing device cover, with a CHF 50–100 excess per claim</div><div class="src">moneyland.ch</div></div>
+  </div>
+  <div class="gap">
+    <div class="lab">The gap</div>
+    <p>It's all generic gadget cover. <b>None of it is built for refurbished devices</b> — no battery-health baselines, no refurb-grade conditions, no focus on the data and content on the device. That gap is the opening.</p>
+  </div>
+  <div class="ft"><div class="ln"></div><span class="pg"><b>05</b> / 12</span><span>Revendo × Pier Protect · Confidential — C2</span></div>
+</section>
+
+<!-- ===== S6 TABLE ===== -->
+<section class="slide" id="s6">
+  <div class="mark"><span class="rev">revendo</span><span class="bar"></span><img src="assets/pierprotect_navy.png"></div>
+  <div class="head">
+    <div class="kicker">Why a dedicated product matters</div>
+    <h1 style="margin-top:14px">A dedicated product covers what a Swiss home policy leaves out.</h1>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th></th><th class="pp">Dedicated cover — Pier Protect</th><th>Home contents (Hausrat)</th></tr></thead>
+      <tbody>
+        <tr><td class="feat">Excess per claim</td><td class="pp"><span class="ck">✓</span>Low or none</td><td class="ho">CHF 200 typical</td></tr>
+        <tr><td class="feat">Accidental damage</td><td class="pp"><span class="ck">✓</span>Covered</td><td class="ho"><span class="xm">–</span>Paid add-on only</td></tr>
+        <tr><td class="feat">Self-caused liquid damage</td><td class="pp"><span class="ck">✓</span>Covered</td><td class="ho"><span class="xm">–</span>Rarely, add-on only</td></tr>
+        <tr><td class="feat">Theft away from home</td><td class="pp"><span class="ck">✓</span>Covered</td><td class="ho"><span class="xm">–</span>Paid add-on only</td></tr>
+        <tr><td class="feat">Loss</td><td class="pp"><span class="ck">✓</span>Can be covered</td><td class="ho"><span class="xm">✕</span>Generally excluded</td></tr>
+        <tr><td class="feat">Geographic scope</td><td class="pp"><span class="ck">✓</span>Worldwide</td><td class="ho">Switzerland plus limited</td></tr>
+        <tr><td class="feat">Settlement</td><td class="pp"><span class="ck">✓</span>Repair-first</td><td class="ho">Cash settlement</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="fs">
+    <div class="n">63%</div>
+    <p>of Swiss home-insurance holders saw premium rises in the last two years — so claiming on a home policy<br>carries a cost beyond the excess.</p>
+  </div>
+  <div class="ft"><div class="ln"></div><span class="pg"><b>06</b> / 12</span><span>Sources: moneyland.ch · bonus.ch, 2026</span></div>
+</section>
+
+<!-- ===== S7 LEGAL (navy) ===== -->
+<section class="slide navy" id="s7">
+  <div class="rings"><div class="ring r1"></div></div>
+  <div class="mark"><span class="rev">revendo</span><span class="bar"></span><img src="assets/pierprotect_white.png"></div>
+  <div class="head">
+    <div class="kicker">The legal route</div>
+    <h1 class="title" style="margin-top:14px">There is a clear, compliant route to run this in Switzerland.</h1>
+  </div>
+  <div class="lead2">Switzerland sits outside the EU and EEA, so a foreign licence does not passport in. We have mapped the route around that.</div>
+  <div class="ch">
+    <span class="chlab">The structure</span>
+    <div class="flow">
+      <div class="fbox"><div class="r">Risk</div><h4>Collinson</h4><p>Carries the risk behind the programme</p></div>
+      <div class="farrow">→</div>
+      <div class="fbox"><div class="r">Insurer of record</div><h4>FINMA-authorised Swiss insurer</h4><p>Our insurer partner fronts through it</p></div>
+      <div class="farrow">→</div>
+      <div class="fbox"><div class="r">Tied intermediary</div><h4>Revendo</h4><p>Offers the cover behind its own brand</p></div>
+      <div class="farrow">→</div>
+      <div class="fbox cust"><div class="r">Outcome</div><h4>Your customer</h4><p>A compliant, Swiss-fronted policy</p></div>
+    </div>
+  </div>
+  <div class="data">
+    <div class="lab">Data</div>
+    <p>Customer data stays compliant under revised Swiss law, with the EU and Malta recognised as adequate. &nbsp;<span class="brk">[UK or Malta entity behind — to confirm]</span></p>
+  </div>
+  <div class="counsel">Finalising the detail with Swiss counsel — a route being finalised, not a held authorisation.</div>
+  <div class="ft"><div class="ln"></div><span class="pg"><b>07</b> / 12</span><span>Revendo × Pier Protect · Confidential — C2</span></div>
+</section>
+
+<!-- ===== S8 JOURNEY ===== -->
+<section class="slide" id="s8">
+  <div class="rings"><div class="ring r1"></div></div>
+  <div class="mark"><span class="rev">revendo</span><span class="bar"></span><img src="assets/pierprotect_navy.png"></div>
+  <div class="head">
+    <div class="kicker">A journey your customers will trust</div>
+    <h1 style="margin-top:14px">A journey that respects your customers and your brand.</h1>
+    <div class="rule"></div>
+  </div>
+  <div class="steps">
+    <div class="jstep"><div class="jtop"><div class="jnum">1</div><div class="connect"></div></div><h4>Behind the Revendo brand</h4><p>It sits behind your brand, with no disruption to your checkout.</p></div>
+    <div class="jstep"><div class="jtop"><div class="jnum">2</div><div class="connect"></div></div><h4>A free first month</h4><p>After purchase, the customer is offered a free first month of cover.</p></div>
+    <div class="jstep"><div class="jtop"><div class="jnum">3</div><div class="connect"></div></div><h4>One clear opt-in</h4><p>They choose to continue. No pre-ticked boxes, full information, a clear start point.</p></div>
+    <div class="jstep"><div class="jtop"><div class="jnum">4</div><div class="connect"></div></div><h4>Optimised with you</h4><p>If something doesn't land, we change it. Built to improve together.</p></div>
+  </div>
+  <svg class="phone" viewBox="0 0 150 300">
+    <rect x="5" y="5" width="140" height="290" rx="26" fill="#11144D"/>
+    <rect x="12" y="12" width="126" height="276" rx="20" fill="#F5F6FA"/>
+    <rect x="55" y="22" width="40" height="7" rx="3.5" fill="#11144D"/>
+    <circle cx="75" cy="96" r="30" fill="none" stroke="#3D47A6" stroke-width="5"/>
+    <path d="M62 96l9 9 18-19" fill="none" stroke="#3D47A6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="34" y="150" width="82" height="9" rx="4.5" fill="#C8CBDD"/>
+    <rect x="44" y="168" width="62" height="7" rx="3.5" fill="#D9DBE8"/>
+    <rect x="30" y="210" width="90" height="36" rx="10" fill="#11144D"/>
+    <rect x="52" y="224" width="46" height="8" rx="4" fill="#fff"/>
+  </svg>
+  <div class="callout"><p>That active choice is both what Swiss law expects — and what a cautious customer trusts.</p></div>
+  <div class="ft"><div class="ln"></div><span class="pg"><b>08</b> / 12</span><span>Revendo × Pier Protect · Confidential — C2</span></div>
+</section>
+
+<!-- ===== S9 SPLIT ===== -->
+<section class="slide" id="s9">
+  <div class="mark"><span class="rev">revendo</span><span class="bar"></span><img src="assets/pierprotect_navy.png"></div>
+  <div class="head">
+    <div class="kicker">How little it takes from you</div>
+    <h1 style="margin-top:14px">We run everything. You tell us who bought a device.</h1>
+    <div class="rule"></div>
+  </div>
+  <div class="split">
+    <div class="pier">
+      <div class="lab">Pier runs</div>
+      <div class="h">The entire programme</div>
+      <div class="runs">
+        <div class="runitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA2E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>The product</div>
+        <div class="runitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA2E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></svg>The journey</div>
+        <div class="runitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA2E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Billing</div>
+        <div class="runitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA2E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Claims</div>
+        <div class="runitem" style="grid-column:span 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA2E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Customer service</div>
+      </div>
+    </div>
+    <div class="rev">
+      <div class="lab">Revendo does</div>
+      <div class="one"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3D47A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 11l-2 2-2-2"/></svg></div>
+      <div class="big">Tell us who's eligible.</div>
+      <div class="small">Integration is light: you let us know who bought a device, we handle the rest behind your brand — and optimise attachment with you as it runs.</div>
+    </div>
+  </div>
+  <div class="tag">One partner, <span>not five.</span></div>
+  <div class="ft"><div class="ln"></div><span class="pg"><b>09</b> / 12</span><span>Revendo × Pier Protect · Confidential — C2</span></div>
+</section>
+
+<!-- ===== S10 BENEFITS (navy) ===== -->
+<section class="slide navy" id="s10">
+  <div class="rings"><div class="ring r1"></div><div class="ring r2"></div></div>
+  <div class="mark"><span class="rev">revendo</span><span class="bar"></span><img src="assets/pierprotect_white.png"></div>
+  <div class="head">
+    <div class="kicker">What it means for Revendo</div>
+    <h1 class="title" style="margin-top:14px">Recurring revenue from devices you already sell — at no cost to you.</h1>
+  </div>
+  <div class="cards">
+    <div class="bcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9AA2E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg></div><h3>A new recurring commission</h3><p>On every protected device you sell.</p></div>
+    <div class="bcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9AA2E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M3 21h18"/><rect x="5" y="12" width="3" height="6"/><rect x="10.5" y="8" width="3" height="10"/><rect x="16" y="4" width="3" height="14"/></svg></div><h3>A book that compounds</h3><p>Revenue that builds month after month.</p></div>
+    <div class="bcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9AA2E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8L2 22"/><path d="M17.5 15H9"/></svg></div><h3>No cost, no burden</h3><p>No cost and no operational load on your side.</p></div>
+    <div class="bcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9AA2E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div><h3>Stronger returns</h3><p>In comparable models, partners tend to see materially stronger returns than standard programmes.</p></div>
+  </div>
+  <div class="note">Figures to be modelled on Revendo's own volumes before any are shown. Comparison stated as a tendency, not a promise.</div>
+  <div class="ft"><div class="ln"></div><span class="pg"><b>10</b> / 12</span><span>Revendo × Pier Protect · Confidential — C2</span></div>
+</section>
+
+<!-- ===== S11 ROADMAP ===== -->
+<section class="slide" id="s11">
+  <div class="rings"><div class="ring r1"></div></div>
+  <div class="mark"><span class="rev">revendo</span><span class="bar"></span><img src="assets/pierprotect_navy.png"></div>
+  <div class="head">
+    <div class="kicker">Where this can go</div>
+    <h1 style="margin-top:14px">Start light, then grow it into the recurring relationship you're already building.</h1>
+    <div class="rule"></div>
+  </div>
+  <div class="road">
+    <div class="track"></div>
+    <div class="stages">
+      <div class="hstage s1"><div class="hdot">1</div><div class="ph"><b>Now</b> · Step one</div><h3>The light-touch programme</h3><p>Launch the managed programme above — earning quickly, with minimal lift on your side.</p></div>
+      <div class="hstage s2"><div class="hdot">2</div><div class="ph"><b>Next</b> · Step two</div><h3>Part of the subscription</h3><p>As Revendo Mobile grows, protection becomes part of that recurring relationship, not a separate add-on.</p></div>
+      <div class="hstage s3"><div class="hdot">3</div><div class="ph"><b>Horizon</b> · Step three</div><h3>Protecting data, not just hardware</h3><p>Covering the data and content on the device becomes a real point of difference.</p></div>
+    </div>
+  </div>
+  <div class="note">A horizon to explore together — not a commitment today.</div>
+  <div class="ft"><div class="ln"></div><span class="pg"><b>11</b> / 12</span><span>Revendo × Pier Protect · Confidential — C2</span></div>
+</section>
+
+<!-- ===== S12 CLOSE (navy) ===== -->
+<section class="slide navy" id="s12">
+  <div class="rings"><div class="ring r1"></div><div class="ring r2"></div></div>
+  <div class="photo"></div>
+  <div class="mark"><span class="rev">revendo</span><span class="bar"></span><img src="assets/pierprotect_white.png"></div>
+  <div class="inner">
+    <div class="kicker">Next steps</div>
+    <h1 style="margin-top:14px">A short working session to map this to Revendo — together.</h1>
+    <div class="rule"></div>
+    <div class="cols">
+      <div class="cbox bring">
+        <h4>What we'll bring</h4>
+        <ul>
+          <li><span class="d"></span>The legal route, confirmed with counsel</li>
+          <li><span class="d"></span>A journey mapped to your own flow</li>
+          <li><span class="d"></span>An indicative model on your volumes</li>
+        </ul>
+      </div>
+      <div class="cbox you">
+        <h4>What would help from you</h4>
+        <ul>
+          <li><span class="d"></span>Your current device mix</li>
+          <li><span class="d"></span>Who else should be in the room</li>
+        </ul>
+        <div class="close">Then we agree a light first step.</div>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <span class="url">www.pierinsurance.com</span>
+    <div class="br"><span class="rev-word">revendo</span><span class="bar"></span><img src="assets/pierprotect_white.png"></div>
+  </div>
+</section>
+
+</body>
+</html>
